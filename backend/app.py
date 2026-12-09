@@ -71,22 +71,24 @@ def create_app(config_name=None):
         raise
     
     # Register blueprints (API routes)
-    # Note: These will be uncommented as we implement each phase
-    # from api.income_routes import income_bp
-    # from api.expense_routes import expense_bp
-    # from api.ml_routes import ml_bp
-    # from api.matlab_routes import matlab_bp
+    # Phase 2: Transaction Management
+    from api.income_routes import income_bp
+    from api.expense_routes import expense_bp
+    
+    app.register_blueprint(income_bp, url_prefix='/api/income')
+    app.register_blueprint(expense_bp, url_prefix='/api/expenses')
+    
+    # Phase 3: Machine Learning Integration
+    from api.ml_routes import ml_bp
+    app.register_blueprint(ml_bp, url_prefix='/api/ml')
+    
+    # Future phases (uncomment as implemented)
+    # from api.analytics_routes import analytics_bp
     # from api.report_routes import report_bp
     # from api.alert_routes import alert_bp
-    # from api.rag_routes import rag_bp
-    
-    # app.register_blueprint(income_bp, url_prefix='/api/income')
-    # app.register_blueprint(expense_bp, url_prefix='/api/expenses')
-    # app.register_blueprint(ml_bp, url_prefix='/api/ml')
-    # app.register_blueprint(matlab_bp, url_prefix='/api/matlab')
+    # app.register_blueprint(analytics_bp, url_prefix='/api/analytics')
     # app.register_blueprint(report_bp, url_prefix='/api/reports')
     # app.register_blueprint(alert_bp, url_prefix='/api/alerts')
-    # app.register_blueprint(rag_bp, url_prefix='/api/rag')
     
     # Health check endpoint
     @app.route('/api/health', methods=['GET'])
@@ -102,7 +104,7 @@ def create_app(config_name=None):
                 'message': db_message
             },
             'features': {
-                'matlab_available': Config.MATLAB_AVAILABLE,
+                'analytics_available': True,
                 'sms_enabled': Config.SMS_ENABLED,
                 'rag_enabled': Config.RAG_ENABLED
             }
@@ -115,16 +117,15 @@ def create_app(config_name=None):
         return jsonify({
             'name': 'AI-Based Personal Finance Advisor API',
             'version': '1.0.0',
-            'description': 'Backend API for personal finance management with ML and MATLAB analytics',
+            'description': 'Backend API for personal finance management with ML and Python analytics',
             'endpoints': {
                 'health': '/api/health',
-                'income': '/api/income (coming in Phase 2)',
-                'expenses': '/api/expenses (coming in Phase 2)',
-                'ml': '/api/ml (coming in Phase 3)',
-                'matlab': '/api/matlab (coming in Phase 4)',
+                'income': '/api/income',
+                'expenses': '/api/expenses',
+                'ml': '/api/ml',
+                'analytics': '/api/analytics (coming in Phase 4)',
                 'reports': '/api/reports (coming in Phase 6)',
-                'alerts': '/api/alerts (coming in Phase 6)',
-                'rag': '/api/rag (optional, Phase 9)'
+                'alerts': '/api/alerts (coming in Phase 6)'
             }
         }), 200
     

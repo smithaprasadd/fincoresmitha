@@ -2,7 +2,7 @@
 
 **Final Year College Project**
 
-A comprehensive personal finance management system combining traditional CRUD operations with Machine Learning insights and MATLAB-powered financial analytics.
+A comprehensive personal finance management system combining traditional CRUD operations with Machine Learning insights and Python-powered financial analytics.
 
 ---
 
@@ -29,11 +29,12 @@ A comprehensive personal finance management system combining traditional CRUD op
 - ✅ Expense prediction (Linear Regression)
 - ✅ Spending anomaly detection (Isolation Forest)
 
-### MATLAB Analytics
-- ✅ Spending trend analysis
+### Python Analytics
+- ✅ Spending trend analysis (Pandas/NumPy)
 - ✅ Risk analysis and variability metrics
 - ✅ Investment allocation calculator
-- ✅ Financial health metrics
+- ✅ Statistical analysis and descriptive statistics
+- ✅ Matplotlib chart generation for reports
 
 ### Intelligence Features
 - ✅ Financial Health Score (0-100 scale, transparent calculation)
@@ -58,10 +59,9 @@ A comprehensive personal finance management system combining traditional CRUD op
 | **Backend** | Python 3.9+, Flask, Flask-CORS, REST APIs |
 | **Database** | MongoDB, PyMongo |
 | **ML** | scikit-learn, pandas, NumPy, joblib |
-| **Analytics** | MATLAB (Engine API or batch mode) |
+| **Analytics** | Pandas, NumPy, Matplotlib (Python-based) |
 | **Notifications** | Twilio SMS API |
 | **Reports** | ReportLab (PDF), csv module |
-| **Optional RAG** | sentence-transformers, FAISS, OpenAI/Ollama |
 
 ---
 
@@ -74,7 +74,7 @@ fincore analytics/
 │   ├── services/              # Business logic
 │   ├── models/                # MongoDB models
 │   ├── ml/                    # Machine learning modules
-│   ├── matlab/                # MATLAB integration
+│   ├── analytics/             # Python analytics (Pandas, NumPy, Matplotlib)
 │   ├── notifications/         # SMS alerts
 │   ├── reports/               # PDF/CSV generation
 │   ├── utils/                 # Utilities
@@ -108,7 +108,7 @@ fincore analytics/
 - Python 3.9+
 - Node.js 16+
 - MongoDB (local or Atlas)
-- MATLAB R2021a+ (optional, recommended)
+- Python 3.9+ with pip
 - Twilio account (optional, for SMS)
 
 ### Installation
@@ -163,7 +163,7 @@ npm run dev
 - **Technology justification:** See "Technology Stack" explanations
 - **Limitations:** See "Known Limitations and Scope"
 - **ML explanations:** See "Machine Learning Design"
-- **MATLAB integration:** See "MATLAB Analytics Design"
+- **Python analytics:** See "Analytics Architecture" in PROJECT_ARCHITECTURE.md
 
 ---
 
@@ -172,7 +172,7 @@ npm run dev
 This project demonstrates:
 1. **Full-stack development** - React + Flask + MongoDB integration
 2. **Machine Learning** - Supervised and unsupervised learning applications
-3. **MATLAB integration** - Python-MATLAB interoperability
+3. **Python analytics** - Pandas, NumPy, and Matplotlib for financial analysis
 4. **REST API design** - Modular, scalable architecture
 5. **Financial domain knowledge** - Budgeting, risk analysis, investment concepts
 6. **Software engineering practices** - Testing, documentation, error handling
@@ -193,10 +193,10 @@ This project demonstrates:
 - ❌ Professional financial advice (illustrative only)
 - ❌ Guaranteed-accurate predictions (ML has limitations)
 
-### MATLAB Integration:
-- **Preferred:** MATLAB Engine for Python (requires MATLAB installation)
-- **Fallback:** Batch mode CSV processing
-- **Graceful:** App works without MATLAB, with clear messaging
+### Python Analytics:
+- **Built-in:** Uses Pandas, NumPy, and Matplotlib (standard Python libraries)
+- **No external dependencies:** Works with Python 3.9+ installation
+- **Flexible:** Can generate static charts for reports or JSON data for frontend
 
 ### Machine Learning:
 - Requires minimum 50 training samples per model
@@ -212,7 +212,7 @@ This project demonstrates:
 1. **Phase 1:** Foundation & Setup (2-3 hours)
 2. **Phase 2:** Core CRUD (4-5 hours)
 3. **Phase 3:** Machine Learning (3-4 hours)
-4. **Phase 4:** MATLAB Analytics (3-4 hours)
+4. **Phase 4:** Python Analytics (3-4 hours)
 5. **Phase 5:** Intelligence Layer (2-3 hours)
 6. **Phase 6:** Alerts & Reports (2-3 hours)
 7. **Phase 7:** Dashboard & UI (3-4 hours)
@@ -243,13 +243,13 @@ This project demonstrates:
 ### Integration Tests
 - API endpoints (full request-response)
 - ML training pipeline
-- MATLAB execution
+- Python analytics calculations
 - Report generation
 
 ### Manual Testing
 - Dashboard with real data
 - ML training with synthetic data
-- MATLAB script execution
+- Python analytics with sample calculations
 - PDF/CSV generation
 - SMS alerts (test mode)
 
@@ -260,14 +260,14 @@ This project demonstrates:
 ### Minimum Viable Product (MVP)
 - All CRUD operations functional
 - At least 1 ML model working
-- At least 1 MATLAB script executing
+- At least 1 Python analytics function working
 - Basic dashboard with charts
 - PDF report generation
 
 ### Complete Project
 - All 8 core phases complete
 - All ML models trained and predicting
-- All MATLAB scripts working
+- All Python analytics functions working
 - Full dashboard with insights
 - SMS alerts configured
 - Comprehensive documentation
@@ -304,7 +304,7 @@ This project demonstrates:
 
 1. **Single-User:** No multi-tenancy support
 2. **No Auth:** No login or user management
-3. **MATLAB Dependency:** Optional but some features unavailable without it
+3. **Python 3.9+ Required:** Core dependency for analytics and ML
 4. **ML Data Requirements:** Minimum 50 samples needed for training
 5. **Currency:** Hardcoded to INR (₹)
 6. **No Backups:** No automated data backup/restore
@@ -318,7 +318,6 @@ This project demonstrates:
 - `PROJECT_ARCHITECTURE.md` - Full system design
 - `DEVELOPMENT_PLAN.md` - Implementation roadmap
 - `SETUP_MONGODB.md` - MongoDB setup (after creation)
-- `SETUP_MATLAB.md` - MATLAB integration (after creation)
 - `API_DOCUMENTATION.md` - API reference (after creation)
 - `VIVA_QA.md` - Viva questions (after creation)
 
@@ -327,7 +326,9 @@ This project demonstrates:
 - React Docs: https://react.dev/
 - MongoDB Docs: https://www.mongodb.com/docs/
 - scikit-learn: https://scikit-learn.org/
-- MATLAB Engine for Python: https://www.mathworks.com/help/matlab/matlab-engine-for-python.html
+- Pandas Documentation: https://pandas.pydata.org/docs/
+- NumPy Documentation: https://numpy.org/doc/
+- Matplotlib Documentation: https://matplotlib.org/stable/contents.html
 
 ---
 
@@ -342,7 +343,6 @@ This project demonstrates:
 
 ### After Approval
 - Install prerequisites (Python, Node.js, MongoDB)
-- Verify MATLAB availability (optional)
 - Create Twilio account if SMS needed (optional)
 - Begin Phase 1: Foundation & Setup
 
@@ -360,7 +360,7 @@ This project demonstrates:
 
 **Project Type:** Final Year B.Tech/B.E. Computer Science Project  
 **Suitable For:** College demonstration, viva defense, portfolio  
-**Complexity Level:** Advanced (Full-stack + ML + MATLAB)  
+**Complexity Level:** Advanced (Full-stack + ML + Python Analytics)  
 **Learning Value:** High (multiple technologies, real-world integration)
 
 **Evaluation Criteria Coverage:**

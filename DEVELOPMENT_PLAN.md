@@ -11,7 +11,7 @@
 | 1 | Foundation & Setup | 2-3 hours | CRITICAL |
 | 2 | Core CRUD (Income/Expenses) | 4-5 hours | CRITICAL |
 | 3 | Machine Learning Integration | 3-4 hours | HIGH |
-| 4 | MATLAB Analytics Engine | 3-4 hours | HIGH |
+| 4 | Python Analytics Engine | 3-4 hours | HIGH |
 | 5 | Intelligence Layer (Health Score) | 2-3 hours | HIGH |
 | 6 | Alerts & Reports | 2-3 hours | MEDIUM |
 | 7 | Dashboard & UI | 3-4 hours | HIGH |
@@ -29,7 +29,7 @@
 - Install and verify dependencies
 - Establish MongoDB connection
 - Configure environment variables
-- Verify MATLAB availability
+- Install Python analytics packages (pandas, numpy, matplotlib)
 
 ### Tasks
 
@@ -60,18 +60,18 @@
 - [ ] Create indexes for performance
 - [ ] Test connection from Python
 
-#### MATLAB Verification
-- [ ] Check if MATLAB is installed
-- [ ] Test MATLAB Engine for Python availability
-- [ ] Create fallback batch execution adapter
-- [ ] Create MATLAB scripts folder structure
-- [ ] Document MATLAB setup requirements
+#### Python Analytics Packages
+- [ ] Verify pandas installed (`pip list | grep pandas`)
+- [ ] Verify numpy installed (`pip list | grep numpy`)
+- [ ] Verify matplotlib installed (`pip list | grep matplotlib`)
+- [ ] Test basic imports: `python -c "import pandas, numpy, matplotlib; print('All packages OK')"`
+- [ ] Document package versions in requirements.txt
 
 ### Acceptance Criteria
 - ✅ Backend Flask server runs on http://localhost:5000
 - ✅ Frontend React app runs on http://localhost:5173
 - ✅ MongoDB connection established successfully
-- ✅ MATLAB availability status known and documented
+- ✅ Python analytics packages installed and verified
 - ✅ All dependencies installed without errors
 - ✅ Environment variables template created
 
@@ -92,8 +92,8 @@ npm run dev
 # MongoDB
 python -c "from pymongo import MongoClient; client = MongoClient('mongodb://localhost:27017/'); print('Connected:', client.server_info()['version'])"
 
-# MATLAB (optional)
-python -c "import matlab.engine; print('MATLAB Engine available')"
+# Python Analytics Packages
+python -c "import pandas, numpy, matplotlib; print('All analytics packages available')"
 ```
 
 ---
@@ -333,138 +333,132 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
 
 ---
 
-## Phase 4: MATLAB Analytics Engine
+## Phase 4: Python Analytics Engine
 
 ### Objectives
-- Create MATLAB analysis scripts
-- Implement Python-MATLAB integration
-- Create analytics endpoints
-- Display MATLAB outputs in frontend
-- Handle MATLAB unavailability gracefully
+- Create Python analytics modules using Pandas, NumPy, and Matplotlib
+- Implement analytics service layer
+- Create analytics API endpoints
+- Display analytics outputs in frontend
+- Generate charts for reports
 
 ### Backend Tasks
 
-#### MATLAB Integration Core
-- [ ] Create `matlab/__init__.py`
-- [ ] Create `matlab/scripts/` directory for .m files
-- [ ] Create `matlab/data/` directory for CSV input/output
-- [ ] Create `matlab/matlab_engine.py` - MATLAB Engine wrapper:
-  - [ ] Engine initialization
-  - [ ] Data conversion (NumPy ↔ MATLAB)
-  - [ ] Script execution
-  - [ ] Result retrieval
-  - [ ] Error handling
-- [ ] Create `matlab/matlab_adapter.py` - Batch CSV fallback:
-  - [ ] Write data to CSV
-  - [ ] Execute MATLAB script via command line
-  - [ ] Read output CSV
-  - [ ] Parse results
-- [ ] Implement availability detection on server start
+#### Analytics Package Structure
+- [ ] Create `analytics/__init__.py`
+- [ ] Create `analytics/data/` directory for temporary CSV files
+- [ ] Create `analytics/analytics_engine.py` - Core analytics functions
+- [ ] Create `analytics/trend_analysis.py` - Spending trend calculations
+- [ ] Create `analytics/risk_analysis.py` - Risk metrics
+- [ ] Create `analytics/investment_calc.py` - Investment allocation
+- [ ] Create `analytics/financial_metrics.py` - Financial health metrics
 
-#### MATLAB Scripts
+#### Trend Analysis Module
+- [ ] Create `analytics/trend_analysis.py`:
+  - [ ] `calculate_moving_average(data, window)` - 7-day, 30-day MA
+  - [ ] `calculate_trend_line(dates, amounts)` - Linear regression
+  - [ ] `calculate_monthly_growth(expenses)` - Month-over-month %
+  - [ ] `analyze_spending_patterns(expenses)` - Category breakdowns
+  - [ ] `generate_trend_data(expenses, date_range)` - Main function
+- [ ] Use Pandas DataFrame operations for efficiency
+- [ ] Return JSON-serializable dictionaries
+- [ ] Add input validation
 
-##### spending_trends.m
-- [ ] Create script that:
-  - [ ] Reads input data (dates, amounts, categories)
-  - [ ] Calculates 7-day moving average
-  - [ ] Calculates 30-day moving average
-  - [ ] Fits linear trend line
-  - [ ] Calculates month-over-month growth
-  - [ ] Generates trend chart (PNG)
-  - [ ] Returns results as struct/CSV
-- [ ] Test script independently in MATLAB
-- [ ] Document required inputs and outputs
+#### Risk Analysis Module
+- [ ] Create `analytics/risk_analysis.py`:
+  - [ ] `calculate_expense_volatility(expenses)` - Std deviation
+  - [ ] `calculate_coefficient_of_variation(expenses)` - CV metric
+  - [ ] `calculate_expense_to_income_ratio(expenses, income)`
+  - [ ] `calculate_risk_score(metrics)` - 0-100 scale
+  - [ ] `analyze_financial_risk(expenses, income)` - Main function
+- [ ] Use NumPy for statistical calculations
+- [ ] Document risk score formula
+- [ ] Return detailed breakdown
 
-##### risk_analysis.m
-- [ ] Create script that:
-  - [ ] Calculates expense standard deviation
-  - [ ] Calculates coefficient of variation
-  - [ ] Calculates expense-to-income ratio
-  - [ ] Computes risk score (0-100)
-  - [ ] Generates variability chart (PNG)
-  - [ ] Returns metrics struct/CSV
-- [ ] Test script independently
-- [ ] Document calculation formulas
+#### Investment Calculator Module
+- [ ] Create `analytics/investment_calc.py`:
+  - [ ] `calculate_age_based_allocation(age)` - equity% = 110 - age
+  - [ ] `adjust_for_risk_tolerance(allocation, risk_level)`
+  - [ ] `calculate_allocation(age, risk_tolerance, time_horizon)`
+  - [ ] Add disclaimer text to output
+- [ ] Support risk levels: conservative, moderate, aggressive
+- [ ] Return allocation percentages as JSON
+- [ ] Include educational explanations
 
-##### investment_allocation.m
-- [ ] Create script that:
-  - [ ] Takes risk tolerance, age, time horizon
-  - [ ] Applies age-based equity rule: equity% = 110 - age
-  - [ ] Adjusts for risk tolerance
-  - [ ] Calculates allocation percentages
-  - [ ] Generates pie chart (PNG)
-  - [ ] Returns allocation struct/CSV
-- [ ] Test script independently
-- [ ] Add disclaimer in output
+#### Financial Metrics Module
+- [ ] Create `analytics/financial_metrics.py`:
+  - [ ] `calculate_savings_rate(income, expenses)`
+  - [ ] `calculate_debt_to_income(debts, income)`
+  - [ ] `calculate_emergency_fund_months(savings, monthly_expenses)`
+  - [ ] `calculate_comprehensive_metrics(financial_data)`
+- [ ] Use Pandas for data aggregation
+- [ ] Return complete metrics dictionary
+- [ ] Add metric interpretations
 
-##### financial_metrics.m
-- [ ] Create script that:
-  - [ ] Calculates savings rate
-  - [ ] Calculates debt-to-income ratio
-  - [ ] Calculates emergency fund months
-  - [ ] Calculates financial health components
-  - [ ] Generates summary report
-  - [ ] Returns metrics struct/CSV
-- [ ] Test script independently
-- [ ] Document metric definitions
+#### Analytics Service Integration
+- [ ] Create `services/analytics_service.py`:
+  - [ ] `get_spending_trends(user_id, date_range)`
+  - [ ] `get_risk_analysis(user_id)`
+  - [ ] `get_investment_allocation(params)`
+  - [ ] `get_financial_metrics(user_id)`
+- [ ] Fetch data from MongoDB
+- [ ] Call analytics modules
+- [ ] Cache results (optional)
+- [ ] Handle errors gracefully
 
-#### MATLAB Service Integration
-- [ ] Create `services/matlab_service.py`:
-  - [ ] analyze_spending_trends(expenses)
-  - [ ] analyze_risk(expenses, income)
-  - [ ] calculate_investment_allocation(params)
-  - [ ] calculate_financial_metrics(financial_data)
-- [ ] Create `api/matlab_routes.py`:
-  - [ ] `POST /api/matlab/spending-trends`
-  - [ ] `POST /api/matlab/risk-analysis`
-  - [ ] `POST /api/matlab/investment-allocation`
-  - [ ] `POST /api/matlab/financial-metrics`
-  - [ ] `GET /api/matlab/status` - Check MATLAB availability
-- [ ] Implement result caching (optional)
+#### Analytics API Routes
+- [ ] Create `api/analytics_routes.py`:
+  - [ ] `POST /api/analytics/spending-trends` - Trend analysis
+  - [ ] `POST /api/analytics/risk-analysis` - Risk metrics
+  - [ ] `POST /api/analytics/investment-allocation` - Allocation calc
+  - [ ] `POST /api/analytics/financial-metrics` - Comprehensive metrics
+  - [ ] `GET /api/analytics/status` - Health check
+- [ ] Register blueprint in `app.py`
+- [ ] Add request validation
+- [ ] Return consistent JSON format
 - [ ] Add comprehensive error handling
-- [ ] Return clear errors when MATLAB unavailable
 
 ### Frontend Tasks
 
-#### MATLAB API Client
-- [ ] Create `api/matlabApi.js` - MATLAB API functions:
-  - [ ] analyzeSpendingTrends(dateRange)
-  - [ ] analyzeRisk()
-  - [ ] calculateInvestmentAllocation(params)
-  - [ ] calculateFinancialMetrics()
-  - [ ] checkMatlabStatus()
+#### Analytics API Client
+- [ ] Create `api/analyticsApi.js` - Analytics API functions:
+  - [ ] `analyzeSpendingTrends(dateRange)`
+  - [ ] `analyzeRisk()`
+  - [ ] `calculateInvestmentAllocation(params)`
+  - [ ] `calculateFinancialMetrics()`
+  - [ ] `checkAnalyticsStatus()`
 
-#### MATLAB Analytics Page
-- [ ] Create `pages/MatlabAnalytics.jsx`:
-  - [ ] MATLAB status indicator
-  - [ ] Spending trends section with chart
-  - [ ] Risk analysis section with metrics
+#### Analytics Dashboard Page
+- [ ] Create `pages/AnalyticsDashboard.jsx`:
+  - [ ] Spending trends section with Recharts visualization
+  - [ ] Risk analysis section with metrics cards
   - [ ] Investment allocation section with pie chart
   - [ ] Financial metrics summary
   - [ ] Refresh/recalculate buttons
-- [ ] Handle MATLAB unavailable state
-- [ ] Display MATLAB-generated charts (embed PNGs or render data)
+  - [ ] Date range selector
+- [ ] Use Recharts for all visualizations
 - [ ] Show loading states during calculations
 - [ ] Display calculation timestamps
+- [ ] Add tooltips and explanations
 
 ### Acceptance Criteria
-- ✅ MATLAB scripts execute successfully in MATLAB environment
-- ✅ Python successfully calls MATLAB (Engine or batch mode)
-- ✅ All four analytics scripts produce correct outputs
-- ✅ Results are returned to frontend and displayed
-- ✅ Charts generated by MATLAB are visible
-- ✅ System works without MATLAB (with clear messaging)
+- ✅ All Python analytics modules execute successfully
+- ✅ Pandas/NumPy calculations produce correct outputs
+- ✅ All four analytics functions work end-to-end
+- ✅ Results are returned to frontend as JSON
+- ✅ Recharts displays analytics data correctly
+- ✅ No external dependencies beyond Python packages
 - ✅ Errors are handled and logged appropriately
 
 ### Testing Checklist
-- [ ] Run `spending_trends.m` in MATLAB → Generates chart and data
-- [ ] Call `/api/matlab/spending-trends` → Returns trend data
-- [ ] Run `risk_analysis.m` → Calculates risk metrics
-- [ ] Call `/api/matlab/risk-analysis` → Returns risk score
-- [ ] Run `investment_allocation.m` → Returns allocation percentages
-- [ ] Run `financial_metrics.m` → Calculates all metrics
-- [ ] Test with MATLAB unavailable → Returns error, app continues
-- [ ] Verify batch mode fallback works if Engine unavailable
+- [ ] Test `trend_analysis.py` with sample data → Returns trend metrics
+- [ ] Call `/api/analytics/spending-trends` → Returns JSON with trends
+- [ ] Test `risk_analysis.py` → Calculates correct risk score
+- [ ] Call `/api/analytics/risk-analysis` → Returns risk metrics
+- [ ] Test `investment_calc.py` → Returns allocation percentages
+- [ ] Test `financial_metrics.py` → Calculates all metrics correctly
+- [ ] Verify Recharts renders all analytics visualizations
+- [ ] Test with insufficient data → Returns appropriate error
 
 ---
 
@@ -716,7 +710,7 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
   - [ ] `/income` - Income Manager
   - [ ] `/expenses` - Expense Manager
   - [ ] `/ml-insights` - ML Insights
-  - [ ] `/matlab-analytics` - MATLAB Analytics
+  - [ ] `/analytics` - Python Analytics Dashboard
   - [ ] `/investment-planner` - Investment Planner
   - [ ] `/reports` - Reports
   - [ ] `/settings` - Settings
@@ -739,7 +733,7 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
   - [ ] Global state for user settings
   - [ ] Selected date range
   - [ ] Toast notifications
-  - [ ] MATLAB availability status
+  - [ ] Analytics calculation status
 - [ ] Implement context provider in App.jsx
 - [ ] Use context in components
 
@@ -805,8 +799,8 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
   - [ ] Test CRUD operations via API
 - [ ] Create `tests/test_ml_integration.py`:
   - [ ] Test train → save → load → predict flow
-- [ ] Create `tests/test_matlab_integration.py`:
-  - [ ] Test MATLAB script execution (if MATLAB available)
+- [ ] Create `tests/test_analytics_integration.py`:
+  - [ ] Test Python analytics calculations with sample data
 
 #### Test Configuration
 - [ ] Create `tests/conftest.py` - pytest fixtures
@@ -828,7 +822,7 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
   - [ ] Project structure overview
   - [ ] API documentation (endpoints)
   - [ ] ML models documentation
-  - [ ] MATLAB integration setup
+  - [ ] Python analytics architecture
   - [ ] Testing instructions
   - [ ] Known limitations
   - [ ] Troubleshooting
@@ -837,7 +831,6 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
 
 #### Setup Guides
 - [ ] Create `SETUP_MONGODB.md` - MongoDB setup guide
-- [ ] Create `SETUP_MATLAB.md` - MATLAB integration guide
 - [ ] Create `SETUP_TWILIO.md` - Twilio SMS setup guide
 - [ ] Create `.env.example` - Environment variables template with comments
 
@@ -851,7 +844,7 @@ python -c "import matlab.engine; print('MATLAB Engine available')"
 - [ ] Create `VIVA_QA.md` - Common viva questions and answers:
   - [ ] Why this tech stack?
   - [ ] How does ML work in this project?
-  - [ ] MATLAB integration explanation
+  - [ ] Python analytics explanation
   - [ ] Financial health score formula
   - [ ] Security considerations
   - [ ] Limitations and future enhancements
@@ -946,8 +939,7 @@ Before starting implementation, verify:
 
 ### Prerequisites
 - [ ] MongoDB installed or Atlas account created
-- [ ] MATLAB installed (optional, document if not available)
-- [ ] Python 3.9+ installed
+- [ ] Python 3.9+ installed with pandas, numpy, matplotlib
 - [ ] Node.js 16+ and npm installed
 - [ ] Git installed
 - [ ] Code editor (VS Code recommended)
@@ -962,7 +954,7 @@ Before starting implementation, verify:
 ### Understanding Check
 - [ ] Understand project scope and objectives
 - [ ] Understand module dependencies
-- [ ] Understand MATLAB integration options
+- [ ] Understand Python analytics architecture
 - [ ] Understand testing requirements
 - [ ] Understand that this is NOT production-ready
 - [ ] Understand single-user limitation
@@ -976,7 +968,7 @@ After completing development:
 ### Functionality Verification
 - [ ] All CRUD operations work
 - [ ] ML models train and predict
-- [ ] MATLAB analytics execute (or clear unavailable message)
+- [ ] Python analytics functions calculate correctly
 - [ ] Financial health score calculates
 - [ ] Alerts trigger (test mode)
 - [ ] Reports generate
@@ -1100,11 +1092,11 @@ show collections
 
 ### MATLAB
 ```bash
-# Test MATLAB Engine
-python -c "import matlab.engine; eng = matlab.engine.start_matlab(); print('MATLAB available')"
+# Test Python analytics packages
+python -c "import pandas, numpy, matplotlib; print('All analytics packages available')"
 
-# Run script in batch mode
-matlab -batch "run('matlab/scripts/spending_trends.m')"
+# Test specific functionality
+python -c "import pandas as pd; import numpy as np; data = pd.DataFrame({'x': [1,2,3,4,5]}); print('Mean:', data['x'].mean())"
 ```
 
 ---

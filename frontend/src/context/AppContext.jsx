@@ -16,7 +16,7 @@ export const AppProvider = ({ children }) => {
   
   // Feature availability
   const [features, setFeatures] = useState({
-    matlabAvailable: false,
+    analyticsAvailable: true,
     smsEnabled: false,
     ragEnabled: false,
   });
@@ -40,7 +40,7 @@ export const AppProvider = ({ children }) => {
       const response = await apiClient.get('/health');
       if (response.data && response.data.features) {
         setFeatures({
-          matlabAvailable: response.data.features.matlab_available || false,
+          analyticsAvailable: response.data.features.analytics_available || true,
           smsEnabled: response.data.features.sms_enabled || false,
           ragEnabled: response.data.features.rag_enabled || false,
         });

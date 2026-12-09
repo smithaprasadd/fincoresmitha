@@ -47,9 +47,8 @@ ml/saved_models/*.joblib
 reports/output/*.pdf
 reports/output/*.csv
 
-# MATLAB temporary files
-matlab/data/*.csv
-matlab/data/*.mat
+# Analytics temporary files
+analytics/data/*.csv
 
 # RAG files
 rag/embeddings/*

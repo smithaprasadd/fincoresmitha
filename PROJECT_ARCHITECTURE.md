@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-**Title:** AI-Based Personal Finance Advisor using Machine Learning and MATLAB Financial Analytics
+**Title:** AI-Based Personal Finance Advisor using Machine Learning and Python Financial Analytics
 
-**Purpose:** A comprehensive personal finance management system that combines traditional CRUD operations with advanced ML-based insights and MATLAB-powered financial analytics.
+**Purpose:** A comprehensive personal finance management system that combines traditional CRUD operations with advanced ML-based insights and Python-powered financial analytics (Pandas, NumPy, Matplotlib).
 
 **Target:** Final-year college project suitable for demonstration and viva defense.
 
@@ -40,12 +40,14 @@
   - Linear Regression for expense prediction
   - Isolation Forest for anomaly detection
 
-### MATLAB Analytics
-- **Version:** MATLAB R2021a or later recommended
-- **Integration Options:**
-  1. MATLAB Engine for Python (preferred)
-  2. Batch/CSV file-based execution (fallback)
-- **Toolboxes Used:**
+### Python Analytics
+- **Libraries:** Pandas, NumPy, Matplotlib, scikit-learn
+- **Functionality:**
+  - Statistical analysis and descriptive statistics
+  - Trend analysis and time series operations
+  - Risk metrics and financial calculations
+  - Chart generation for reports (Matplotlib)
+  - Data aggregation and transformation (Pandas)
   - Statistics and Machine Learning Toolbox
   - Financial Toolbox (optional)
 
@@ -82,7 +84,7 @@
 │                    BACKEND (Flask REST API)                     │
 │  ┌──────────────────────────────────────────────────────────┐  │
 │  │                     API Routes Layer                      │  │
-│  │  /income  /expenses  /ml/predict  /matlab/analyze  /rag  │  │
+│  │  /income  /expenses  /ml/predict  /analytics/analyze    │  │
 │  └───────┬──────────────────────────────────────────────────┘  │
 │          │                                                       │
 │  ┌───────┴────────────────────────────────────────────────┐    │
@@ -91,9 +93,9 @@
 │  └───────┬────────────────────────────────────────────────┘    │
 │          │                                                       │
 │  ┌───────┴────────┬────────────┬───────────┬──────────────┐    │
-│  │   Database     │   ML       │  MATLAB   │ Notification │    │
+│  │   Database     │   ML       │  Analytics│ Notification │    │
 │  │   Access       │   Models   │  Engine   │   Provider   │    │
-│  │   (PyMongo)    │  (joblib)  │  (API/CSV)│   (Twilio)   │    │
+│  │   (PyMongo)    │  (joblib)  │ (Pandas)  │   (Twilio)   │    │
 │  └────────────────┴────────────┴───────────┴──────────────┘    │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -120,7 +122,7 @@ backend/
 │   ├── income_routes.py
 │   ├── expense_routes.py
 │   ├── ml_routes.py
-│   ├── matlab_routes.py
+│   ├── analytics_routes.py
 │   ├── report_routes.py
 │   ├── alert_routes.py
 │   └── rag_routes.py           # Optional RAG assistant
@@ -131,7 +133,7 @@ backend/
 │   ├── expense_service.py
 │   ├── budget_service.py
 │   ├── ml_service.py
-│   ├── matlab_service.py
+│   ├── analytics_service.py
 │   ├── report_service.py
 │   ├── alert_service.py
 │   ├── financial_health_service.py
@@ -152,13 +154,13 @@ backend/
 │   ├── trainer.py              # Model training orchestrator
 │   └── saved_models/           # Trained model files (.pkl)
 │
-├── matlab/                     # MATLAB Integration
+├── analytics/                 # Python Analytics
 │   ├── __init__.py
-│   ├── matlab_engine.py        # MATLAB Engine wrapper
-│   ├── matlab_adapter.py       # Batch/CSV fallback adapter
-│   ├── scripts/                # MATLAB .m files
-│   │   ├── spending_trends.m
-│   │   ├── risk_analysis.m
+│   ├── analytics_engine.py    # Core analytics functions
+│   ├── trend_analysis.py      # Spending trends
+│   ├── risk_analysis.py       # Risk metrics
+│   ├── investment_calc.py     # Investment calculations
+│   └── data/                  # Temporary data files (.csv)
 │   │   ├── investment_allocation.m
 │   │   └── financial_metrics.m
 │   └── data/                   # Input/output CSV files
@@ -183,7 +185,7 @@ backend/
     ├── test_income_api.py
     ├── test_expense_api.py
     ├── test_ml_service.py
-    ├── test_matlab_service.py
+    ├── test_analytics_service.py
     └── test_financial_health.py
 ```
 
@@ -208,7 +210,7 @@ frontend/
     │   ├── incomeApi.js
     │   ├── expenseApi.js
     │   ├── mlApi.js
-    │   ├── matlabApi.js
+    │   ├── analyticsApi.js
     │   └── reportApi.js
     │
     ├── pages/                  # Main Pages
@@ -216,7 +218,7 @@ frontend/
     │   ├── IncomeManager.jsx
     │   ├── ExpenseManager.jsx
     │   ├── MLInsights.jsx
-    │   ├── MatlabAnalytics.jsx
+    │   ├── AnalyticsDashboard.jsx
     │   ├── Reports.jsx
     │   └── Settings.jsx
     │
@@ -268,12 +270,12 @@ Apply preprocessing → Model.predict() → Validate output →
 Store result in MongoDB → Return to frontend → Display insight card
 ```
 
-### 3. MATLAB Analytics Flow
+### 3. Python Analytics Flow
 ```
-User requests analysis → Flask MATLAB Route → MATLAB Service → 
-Prepare data (CSV or direct) → Execute MATLAB script → 
-Parse MATLAB output (charts, metrics) → Store results → 
-Return to frontend → Display charts and metrics
+User requests analysis → Flask Analytics Route → Analytics Service → 
+Fetch data from MongoDB → Process with Pandas/NumPy → 
+Calculate metrics and statistics → Generate visualizations (if needed) → 
+Return JSON results to frontend → Display charts and metrics
 ```
 
 ### 4. Alert Flow
@@ -407,63 +409,59 @@ Log alert in MongoDB → Return status
 
 ---
 
-## MATLAB Analytics Design
+## Python Analytics Design
 
-### Integration Strategy
+### Implementation Strategy
 
-**Primary Method:** MATLAB Engine for Python
-- Direct Python-to-MATLAB communication
-- Bidirectional data passing (NumPy arrays ↔ MATLAB matrices)
-- Real-time execution
-- Prerequisite: MATLAB installed, Engine API configured
+**Core Libraries:**
+- **Pandas:** Data manipulation, aggregation, time series analysis
+- **NumPy:** Numerical computations, statistical functions
+- **Matplotlib:** Chart generation for PDF reports
+- **scikit-learn:** Additional statistical functions if needed
 
-**Fallback Method:** Batch CSV Processing
-- Python writes input data to CSV
-- Python executes MATLAB in batch mode: `matlab -batch "script_name"`
-- MATLAB reads CSV, computes, writes results to CSV
-- Python reads output CSV and parses results
-- Prerequisite: MATLAB in system PATH
+**Architecture:**
+- All analytics functions implemented as Python modules
+- Direct integration with Flask routes (no external process)
+- Data retrieved from MongoDB, processed in-memory
+- Results returned as JSON for frontend visualization
+- Charts generated on-demand for PDF reports using Matplotlib
 
-**Graceful Degradation:**
-- If MATLAB unavailable, return clear error message
-- Application continues to function without MATLAB features
-- Frontend displays "MATLAB analytics unavailable - please configure"
+### Analytics Modules
 
-### MATLAB Scripts
+#### 1. `trend_analysis.py`
+- **Input:** Transaction data (dates, amounts, categories)
+- **Functions:**
+  - Moving averages (7-day, 30-day) using Pandas rolling windows
+  - Trend lines using NumPy polyfit
+  - Month-over-month growth rate calculations
+  - Category-wise spending patterns
+- **Output:** JSON with trend data, statistics, growth rates
 
-#### 1. `spending_trends.m`
-- **Input:** Date array, amount array, category labels
-- **Computations:**
-  - Moving averages (7-day, 30-day)
-  - Trend line (linear fit)
-  - Month-over-month growth rate
-- **Output:** Trend data, coefficients, chart images
-
-#### 2. `risk_analysis.m`
-- **Input:** Expense amounts, income amounts
-- **Computations:**
-  - Standard deviation of expenses
-  - Coefficient of Variation (CV)
+#### 2. `risk_analysis.py`
+- **Input:** Expense and income arrays
+- **Functions:**
+  - Standard deviation and variance calculations (NumPy)
+  - Coefficient of Variation (CV = std / mean)
   - Expense-to-income ratio
-  - Risk score (0-100 scale)
-- **Output:** Risk metrics, variability chart
+  - Risk score calculation (0-100 scale based on volatility)
+- **Output:** Risk metrics dictionary
 
-#### 3. `investment_allocation.m`
-- **Input:** Risk tolerance, time horizon, current age, target retirement age
-- **Computations:**
+#### 3. `investment_calc.py`
+- **Input:** Risk tolerance, age, time horizon
+- **Functions:**
   - Age-based equity allocation: `equity% = 110 - age`
-  - Risk-adjusted allocation
+  - Risk-adjusted allocation calculations
   - Diversification recommendations
-- **Output:** Allocation percentages, pie chart
+- **Output:** Allocation percentages as JSON
 
-#### 4. `financial_metrics.m`
+#### 4. `financial_metrics.py`
 - **Input:** Income, expenses, savings, debts
-- **Computations:**
+- **Functions:**
   - Savings rate: `(income - expenses) / income * 100`
   - Debt-to-income ratio
-  - Emergency fund sufficiency (months of expenses covered)
+  - Emergency fund calculation (savings / avg_monthly_expenses)
   - Financial health score components
-- **Output:** Metrics dictionary, summary report
+- **Output:** Comprehensive metrics dictionary
 
 ---
 
@@ -589,14 +587,14 @@ Health Score = 0.30 * Savings + 0.25 * Budget + 0.20 * Debt +
 ### Integration Tests
 - `test_income_api.py`: Full request-response cycle with test MongoDB
 - `test_ml_integration.py`: Train model → save → load → predict
-- `test_matlab_integration.py`: Execute script → parse output
+- `test_analytics_integration.py`: Calculate metrics → verify results
 
 ### Manual Testing Checklist
 - [ ] Create income, verify in MongoDB
 - [ ] Create expenses, verify categorization
 - [ ] Train ML models with synthetic data, verify saved
 - [ ] Generate PDF report, verify contents
-- [ ] Execute MATLAB script, verify charts generated
+- [ ] Execute Python analytics, verify calculations
 - [ ] Trigger alert, verify SMS sent (test mode)
 - [ ] Dashboard charts render with real data
 - [ ] Filter expenses by date range, category
@@ -616,11 +614,6 @@ SECRET_KEY=your-secret-key-change-in-production
 # MongoDB
 MONGODB_URI=mongodb://localhost:27017/
 MONGODB_DB_NAME=finance_advisor
-
-# MATLAB
-MATLAB_AVAILABLE=true
-MATLAB_ENGINE_MODE=engine  # or "batch"
-MATLAB_PATH=/path/to/matlab/bin/matlab
 
 # Twilio SMS
 TWILIO_ACCOUNT_SID=your_account_sid
@@ -648,7 +641,7 @@ REPORTS_OUTPUT_DIR=./reports/output/
 ## Known Limitations and Scope
 
 ### What this project IS:
-- ✅ Comprehensive demonstration of ML + MATLAB + full-stack integration
+- ✅ Comprehensive demonstration of ML + Python Analytics + full-stack integration
 - ✅ Educational tool for understanding personal finance analytics
 - ✅ Portfolio-worthy college project
 - ✅ Locally runnable single-user application
@@ -660,11 +653,11 @@ REPORTS_OUTPUT_DIR=./reports/output/
 - ❌ Guaranteed-accurate predictions (ML has inherent uncertainty)
 - ❌ Real-time stock trading or portfolio management
 
-### MATLAB Integration Limitations:
-- Requires local MATLAB installation OR batch execution capability
-- MATLAB Engine for Python requires compatible Python version
-- Some MATLAB toolboxes may not be available in all installations
-- If MATLAB unavailable, those analytics features will not work
+### Python Analytics:
+- Pure Python implementation using standard data science libraries
+- No external software dependencies beyond Python packages
+- All analytics calculations are transparent and verifiable
+- Suitable for educational demonstration and college projects
 
 ### ML Limitations:
 - Requires minimum training data (50+ samples recommended)
@@ -687,8 +680,8 @@ REPORTS_OUTPUT_DIR=./reports/output/
 **Q1: Why did you choose Naive Bayes for categorization?**
 - A: Naive Bayes works well with text data (expense descriptions), is fast to train, and performs reasonably well even with small datasets. It's interpretable and suitable for multi-class classification with relatively independent features.
 
-**Q2: How does MATLAB integrate with Python?**
-- A: Two methods: (1) MATLAB Engine for Python provides direct API to call MATLAB functions from Python, passing data as NumPy arrays. (2) Fallback batch method writes data to CSV, executes MATLAB script via command line, and reads output CSV. This ensures graceful degradation if Engine API unavailable.
+**Q2: How do Python analytics work?**
+- A: Python analytics use Pandas for data manipulation, NumPy for numerical calculations, and Matplotlib for chart generation. All calculations are done in-memory after fetching data from MongoDB. Results are returned as JSON to the frontend, or as embedded charts in PDF reports. This approach requires no external software beyond Python itself.
 
 **Q3: What happens if ML models have insufficient training data?**
 - A: The system checks sample count before training. If below threshold (50 samples), it returns an error message to the user explaining that more data is needed. The app continues to function using manual categorization until sufficient data is collected.
@@ -699,8 +692,8 @@ REPORTS_OUTPUT_DIR=./reports/output/
 **Q5: Is this secure enough for real user data?**
 - A: No. This is a demonstration project without authentication, authorization, or encryption. It's designed for local single-user use. For production, we'd need JWT auth, HTTPS, encrypted database fields, and comprehensive security audit.
 
-**Q6: What if MATLAB is not installed?**
-- A: The application detects MATLAB availability at startup. If unavailable, MATLAB-specific routes return a clear error message, and the frontend displays "MATLAB analytics unavailable." All other features (CRUD, ML, reports) continue to work.
+**Q6: What packages are required for Python analytics?**
+- A: Core requirements are pandas, numpy, and matplotlib. These are standard data science libraries available via pip. scikit-learn is also used for ML models. All are free, open-source, and well-documented.
 
 **Q7: Why MongoDB instead of SQL?**
 - A: MongoDB's flexible schema suits the varying structure of financial transactions and ML results. It handles JSON-like documents naturally, which aligns well with REST API responses. For this project scale, either would work, but MongoDB provides easier prototyping.
@@ -711,8 +704,8 @@ REPORTS_OUTPUT_DIR=./reports/output/
 **Q9: Can users customize budget categories?**
 - A: In the current version, categories are predefined (Food, Transport, etc.) for consistency with ML models. Future enhancement could allow custom categories with retraining capability.
 
-**Q10: What's the difference between your ML predictions and MATLAB analytics?**
-- A: ML focuses on classification and prediction tasks (categorize expenses, predict future spending, detect anomalies). MATLAB provides statistical and financial analytics (trend analysis, risk metrics, investment allocation math, advanced visualizations). They complement each other.
+**Q10: What's the difference between your ML predictions and Python analytics?**
+- A: ML focuses on classification and prediction tasks (categorize expenses, predict future spending, detect anomalies) using scikit-learn models. Python analytics provides statistical and financial computations (trend analysis, risk metrics, investment calculations) using Pandas and NumPy. They complement each other - ML for intelligent automation, analytics for financial insights.
 
 ---
 
@@ -722,7 +715,7 @@ REPORTS_OUTPUT_DIR=./reports/output/
 - ✅ Income CRUD with MongoDB persistence
 - ✅ Expense CRUD with MongoDB persistence
 - ✅ At least one trained ML model (categorization)
-- ✅ At least one MATLAB analytics script (spending trends)
+- ✅ At least one Python analytics function (spending trends)
 - ✅ Financial Health Score calculation
 - ✅ React dashboard with charts
 - ✅ PDF report generation
@@ -730,7 +723,7 @@ REPORTS_OUTPUT_DIR=./reports/output/
 
 ### Should Have
 - ✅ All three ML models (categorization, prediction, anomaly)
-- ✅ All four MATLAB analytics scripts
+- ✅ All Python analytics modules (trends, risk, investment, metrics)
 - ✅ SMS alerts (with test mode)
 - ✅ Budget recommendations
 - ✅ Investment planner
@@ -767,9 +760,9 @@ After architecture approval, development will proceed in this order:
    - Model training scripts
    - Prediction endpoints
 
-4. **Phase 4: MATLAB Integration** (Analytics Engine)
-   - MATLAB scripts creation
-   - Python-MATLAB adapter
+4. **Phase 4: Python Analytics Integration** (Analytics Engine)
+   - Python analytics modules
+   - Pandas/NumPy calculations
    - Analytics endpoints
 
 5. **Phase 5: Intelligence Layer** (Health Score + Recommendations)
@@ -806,7 +799,9 @@ After architecture approval, development will proceed in this order:
 - React: https://react.dev/
 - MongoDB: https://www.mongodb.com/docs/
 - scikit-learn: https://scikit-learn.org/
-- MATLAB Engine for Python: https://www.mathworks.com/help/matlab/matlab-engine-for-python.html
+- Pandas: https://pandas.pydata.org/docs/
+- NumPy: https://numpy.org/doc/
+- Matplotlib: https://matplotlib.org/stable/contents.html
 - Twilio SMS: https://www.twilio.com/docs/sms
 
 ### Financial Education

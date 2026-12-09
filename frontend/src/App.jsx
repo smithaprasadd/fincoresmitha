@@ -5,14 +5,10 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
 
-// Pages (will be created in Phase 2-7)
-// import Dashboard from './pages/Dashboard'
-// import IncomeManager from './pages/IncomeManager'
-// import ExpenseManager from './pages/ExpenseManager'
-// import MLInsights from './pages/MLInsights'
-// import MatlabAnalytics from './pages/MatlabAnalytics'
-// import Reports from './pages/Reports'
-// import Settings from './pages/Settings'
+// Pages
+import IncomePage from './pages/IncomePage'
+import ExpensePage from './pages/ExpensePage'
+import MLInsightsPage from './pages/MLInsightsPage'
 
 // Temporary home page for Phase 1
 function HomePage() {
@@ -41,7 +37,7 @@ function HomePage() {
               <svg className="w-6 h-6 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span className="text-green-800 font-semibold">Phase 1 Complete: Foundation Setup</span>
+              <span className="text-green-800 font-semibold">Phase 3 Complete: ML Integration</span>
             </div>
           </div>
           
@@ -50,37 +46,69 @@ function HomePage() {
             <ul className="space-y-2 text-gray-700">
               <li className="flex items-center">
                 <span className="text-green-500 mr-2">✓</span>
-                Backend Flask server configured
+                Backend Flask server running
               </li>
               <li className="flex items-center">
                 <span className="text-green-500 mr-2">✓</span>
-                Frontend React application initialized
+                MongoDB connection established
               </li>
               <li className="flex items-center">
                 <span className="text-green-500 mr-2">✓</span>
-                MongoDB connection ready
+                Income & Expense APIs ready
               </li>
               <li className="flex items-center">
                 <span className="text-green-500 mr-2">✓</span>
-                Project structure established
+                Transaction management UI complete
+              </li>
+              <li className="flex items-center">
+                <span className="text-green-500 mr-2">✓</span>
+                ML categorization model trained
+              </li>
+              <li className="flex items-center">
+                <span className="text-green-500 mr-2">✓</span>
+                ML Insights Dashboard deployed
               </li>
             </ul>
           </div>
           
+          <div className="grid grid-cols-2 gap-4 mb-6">
+            <a
+              href="/income"
+              className="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 rounded-lg hover:shadow-lg transition-shadow duration-200"
+            >
+              <div className="text-3xl mb-2">💰</div>
+              <div className="font-semibold">Income Manager</div>
+              <div className="text-sm text-green-100">Track your income</div>
+            </a>
+            <a
+              href="/expenses"
+              className="bg-gradient-to-r from-red-500 to-red-600 text-white p-4 rounded-lg hover:shadow-lg transition-shadow duration-200"
+            >
+              <div className="text-3xl mb-2">💳</div>
+              <div className="font-semibold">Expense Manager</div>
+              <div className="text-sm text-red-100">Track your expenses</div>
+            </a>
+          </div>
+          
+          <div className="mb-6">
+            <a
+              href="/ml-insights"
+              className="block bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-4 rounded-lg hover:shadow-lg transition-shadow duration-200"
+            >
+              <div className="text-3xl mb-2">🤖</div>
+              <div className="font-semibold">ML Insights Dashboard</div>
+              <div className="text-sm text-purple-100">Train models & predict categories</div>
+            </a>
+          </div>
+          
           <div className="text-sm text-gray-600 space-y-2">
-            <p className="font-semibold">Features Coming Soon:</p>
+            <p className="font-semibold">Coming Soon:</p>
             <div className="grid grid-cols-2 gap-2 text-left">
-              <div className="bg-white p-3 rounded border">
-                <span className="text-blue-600">📊</span> Dashboard & Analytics
+              <div className="bg-white p-3 rounded border text-gray-400">
+                <span className="text-red-600">📊</span> Python Analytics
               </div>
-              <div className="bg-white p-3 rounded border">
-                <span className="text-green-600">💰</span> Income & Expense Management
-              </div>
-              <div className="bg-white p-3 rounded border">
-                <span className="text-purple-600">🤖</span> ML Predictions
-              </div>
-              <div className="bg-white p-3 rounded border">
-                <span className="text-red-600">📐</span> MATLAB Analytics
+              <div className="bg-white p-3 rounded border text-gray-400">
+                <span className="text-orange-600">🔔</span> Smart Alerts
               </div>
             </div>
           </div>
@@ -101,12 +129,12 @@ function App() {
         <div className="app">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            {/* Phase 2-7 routes will be added here:
+            <Route path="/income" element={<IncomePage />} />
+            <Route path="/expenses" element={<ExpensePage />} />
+            <Route path="/ml-insights" element={<MLInsightsPage />} />
+            {/* Future routes:
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/income" element={<IncomeManager />} />
-            <Route path="/expenses" element={<ExpenseManager />} />
-            <Route path="/ml-insights" element={<MLInsights />} />
-            <Route path="/matlab-analytics" element={<MatlabAnalytics />} />
+            <Route path="/analytics" element={<AnalyticsDashboard />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/settings" element={<Settings />} />
             */}

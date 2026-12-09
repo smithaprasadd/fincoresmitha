@@ -16,9 +16,8 @@ backend/
 ├── models/                     # Database models (ready for Phase 2+)
 ├── ml/                         # Machine learning modules (ready for Phase 3)
 │   └── saved_models/          # Trained models storage
-├── matlab/                     # MATLAB integration (ready for Phase 4)
-│   ├── scripts/               # MATLAB .m files
-│   └── data/                  # CSV input/output
+├── analytics/                  # Python analytics (ready for Phase 4)
+│   └── data/                  # Temporary CSV files
 ├── notifications/              # SMS alerts (ready for Phase 6)
 ├── reports/                    # PDF/CSV generation (ready for Phase 6)
 │   └── output/                # Generated reports

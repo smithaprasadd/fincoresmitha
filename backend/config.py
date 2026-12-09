@@ -23,11 +23,6 @@ class Config:
     MONGODB_URI = os.getenv('MONGODB_URI', 'mongodb://localhost:27017/')
     MONGODB_DB_NAME = os.getenv('MONGODB_DB_NAME', 'finance_advisor')
     
-    # MATLAB Configuration
-    MATLAB_AVAILABLE = os.getenv('MATLAB_AVAILABLE', 'false').lower() == 'true'
-    MATLAB_ENGINE_MODE = os.getenv('MATLAB_ENGINE_MODE', 'batch')  # 'engine' or 'batch'
-    MATLAB_PATH = os.getenv('MATLAB_PATH', '')
-    
     # Twilio SMS Configuration
     SMS_ENABLED = os.getenv('SMS_ENABLED', 'false').lower() == 'true'
     TWILIO_ACCOUNT_SID = os.getenv('TWILIO_ACCOUNT_SID', '')
@@ -65,9 +60,6 @@ class Config:
             return False, ["MongoDB URI is required"]
         
         # Warn about optional features
-        if not Config.MATLAB_AVAILABLE:
-            warnings.append("MATLAB is not available - MATLAB analytics will be disabled")
-        
         if not Config.SMS_ENABLED:
             warnings.append("SMS alerts are disabled - configure Twilio to enable")
         elif not Config.TWILIO_ACCOUNT_SID or not Config.TWILIO_AUTH_TOKEN:
